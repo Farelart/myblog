@@ -1,21 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function AvatarBadge({ size }: { size: number }) {
   return (
     <span
-      className="inline-flex shrink-0 items-end justify-center overflow-hidden rounded-full bg-(--surface-2) ring-1 ring-(--border)"
+      className="inline-flex shrink-0 overflow-hidden rounded-full ring-1 ring-(--border)"
       style={{ width: size, height: size }}
     >
       <Image
-        src="/farel-avatar.svg"
+        src="/farel-face-44.png"
         alt=""
-        width={264}
-        height={326}
+        width={88}
+        height={88}
         unoptimized
-        className="h-[92%] w-auto translate-y-[6%]"
+        className="pixelated h-full w-full object-cover"
       />
     </span>
   );
@@ -23,7 +22,7 @@ export function AvatarBadge({ size }: { size: number }) {
 
 /**
  * Top bar shared by every page: name on the left, a page-specific action on
- * the right, then the light/dark switch. `narrow` lines it up with the site's
+ * the right. `narrow` lines it up with the site's
  * centred 1280px column.
  */
 export function SiteHeader({ right, narrow = false }: { right?: ReactNode; narrow?: boolean }) {
@@ -33,14 +32,10 @@ export function SiteHeader({ right, narrow = false }: { right?: ReactNode; narro
         narrow ? "max-w-[1328px]" : "max-w-[1240px]"
       }`}
     >
-      <Link href="/" className="group flex items-center gap-3 text-[15px] text-foreground">
-        <AvatarBadge size={34} />
-        <span className="group-hover:underline group-hover:underline-offset-4">Farel Ganlaky</span>
+      <Link href="/" className="text-[15px] text-foreground hover:underline hover:underline-offset-4">
+        Farel Ganlaky
       </Link>
-      <div className="flex items-center gap-2">
-        {right}
-        <ThemeToggle />
-      </div>
+      {right}
     </header>
   );
 }

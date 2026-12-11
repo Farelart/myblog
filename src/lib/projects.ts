@@ -23,7 +23,7 @@ export const projects: Project[] = [
       "The sovereign workspace: mail, calendar, video calls, shared documents and an assistant that prepares and waits for your approval.",
     href: "https://tework.ai/en/",
     image: {
-      src: "/projects/tework-en.png",
+      src: "/projects/tework-en-dither.png",
       alt: "Tework: a blue sky with a cloud shaped like the Tework face, the word tework, and “The sovereign workspace.”",
     },
   },

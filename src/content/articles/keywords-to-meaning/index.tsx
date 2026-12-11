@@ -116,7 +116,7 @@ function Body() {
         both and rises to the top of the merged one.
       </p>
 
-      <Figure n={5} caption="Hybrid search merges two rankings by position. Products that both systems like, here in yellow, come out on top.">
+      <Figure n={5} caption="Hybrid search merges two rankings by position. Products that both systems like, here shaded, come out on top.">
         <HybridFigure />
       </Figure>
 

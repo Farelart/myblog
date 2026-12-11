@@ -33,7 +33,7 @@ export function IntroOverlay() {
     <div className="intro-overlay" aria-hidden="true">
       <div className="intro-stage">
         <span className="intro-avatar">
-          <Image src="/farel-avatar.svg" alt="" width={264} height={326} unoptimized priority />
+          <Image src="/farel-face-96.png" alt="" width={192} height={192} unoptimized priority className="pixelated" />
         </span>
         <p className="intro-hello">
           <span className="intro-name">Welcome</span>

@@ -29,43 +29,45 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </div>
 
       <main className="mx-auto w-full max-w-[1328px] px-6 pb-24 pt-12 sm:pt-16">
-        {/* ── Intro ── */}
-        <h1
-          className="intro-item text-[20px] font-normal leading-[2.1] tracking-[-0.01em] text-foreground"
-          style={step(1)}
-        >
-          Hi, I&apos;m Farel.{" "}
-          {/* Micah avatar by Micah Lanier, CC BY 4.0, via DiceBear (credit kept in the SVG) */}
-          <Image
-            src="/farel-avatar.svg"
-            alt="Illustration of Farel"
-            width={264}
-            height={326}
-            unoptimized
-            priority
-            className="mx-1 inline-block h-[72px] w-auto align-[-0.35em]"
-          />{" "}
-          I build AI that finds the right answer, through{" "}
-          <SearchIcon className="mx-1 inline-block h-10 w-10 align-[-0.6em]" />{" "}
-          enterprise search and{" "}
-          <ChipIcon className="mx-1 inline-block h-10 w-10 align-[-0.6em]" />{" "}
-          fast, affordable LLM inference.
-        </h1>
+        {/* ── Intro: the dithered portrait sits inside the sentence, right
+            after the name. Its black ground is the page's, so it needs no
+            frame: the face simply comes out of the dark. ── */}
+        <div>
+          <div className="intro-item" style={step(1)}>
+            <h1 className="text-[20px] font-normal leading-[2.1] tracking-[-0.01em] text-foreground">
+              Hi, I&apos;m Farel.{" "}
+              <Image
+                src="/farel-face-72.png"
+                alt="Portrait of Farel"
+                width={144}
+                height={144}
+                unoptimized
+                priority
+                className="mx-1 inline-block h-[72px] w-[72px] rounded-full align-middle -translate-y-[3px]"
+              />{" "}
+              I build AI that finds the right answer, through{" "}
+              <SearchIcon className="mx-1 inline-block h-10 w-10 align-[-0.6em]" />{" "}
+              enterprise search and{" "}
+              <ChipIcon className="mx-1 inline-block h-10 w-10 align-[-0.6em]" />{" "}
+              fast, affordable LLM inference.
+            </h1>
 
-        {/* ── Socials ── */}
-        <div className="intro-item mt-8 flex items-center gap-4 text-(--muted)" style={step(2)}>
-          {socials.map(({ href, label, Icon }) => (
-            <a
-              key={label}
-              href={href}
-              aria-label={label}
-              target={href.startsWith("http") ? "_blank" : undefined}
-              rel={href.startsWith("http") ? "noreferrer" : undefined}
-              className="transition-colors hover:text-foreground"
-            >
-              <Icon className="h-[17px] w-[17px]" aria-hidden="true" />
-            </a>
-          ))}
+            {/* ── Socials ── */}
+            <div className="mt-8 flex items-center gap-4 text-(--muted)">
+              {socials.map(({ href, label, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel={href.startsWith("http") ? "noreferrer" : undefined}
+                  className="transition-colors hover:text-foreground"
+                >
+                  <Icon className="h-[17px] w-[17px]" aria-hidden="true" />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* ── Tabs ── */}

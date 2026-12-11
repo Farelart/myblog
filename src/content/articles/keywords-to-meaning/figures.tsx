@@ -33,7 +33,7 @@ function Label({ children, ...p }: SVGProps<SVGTextElement>) {
 
 function Txt({ children, ...p }: SVGProps<SVGTextElement>) {
   return (
-    <text fontSize={14} fill={text} style={{ fontFamily: "var(--font-plex-sans)" }} {...p}>
+    <text fontSize={14} fill={text} style={{ fontFamily: "var(--font-dm-sans)" }} {...p}>
       {children}
     </text>
   );

@@ -10,7 +10,6 @@ export function searchIndex(): SearchItem[] {
     { group: "Pages", title: "Projects", subtitle: "Things I’ve built", href: "/projects" },
     { group: "Pages", title: "Writing", subtitle: "Articles and notes", href: "/writing" },
     { group: "Pages", title: "Hobbies", subtitle: "Reading papers, piano", href: "/hobbies" },
-    { group: "Pages", title: "Contact", subtitle: "Email and links", href: "/contact" },
   ];
 
   const writing: SearchItem[] = articles.map((a) => ({

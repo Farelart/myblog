@@ -8,7 +8,6 @@ const tabs = [
   { href: "/projects", label: "projects" },
   { href: "/writing", label: "writing" },
   { href: "/hobbies", label: "hobbies" },
-  { href: "/contact", label: "contact" },
 ];
 
 export function SiteNav() {
