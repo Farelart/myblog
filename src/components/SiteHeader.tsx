@@ -29,7 +29,7 @@ export function SiteHeader({ right, narrow = false }: { right?: ReactNode; narro
   return (
     <header
       className={`mx-auto flex w-full items-center justify-between gap-4 px-6 pt-8 sm:pt-10 ${
-        narrow ? "max-w-[1328px]" : "max-w-[1008px]"
+        narrow ? "max-w-[1328px]" : "max-w-[760px] lg:max-w-[1008px]"
       }`}
     >
       <Link href="/" className="text-[15px] text-foreground hover:underline hover:underline-offset-4">

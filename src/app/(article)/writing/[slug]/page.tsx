@@ -64,8 +64,10 @@ export default async function ArticlePage({ params }: Props) {
 
       {/* One 960px block, centred on the page, holds everything, and every
           piece starts at its left edge: title, cover, then the contents and
-          the text side by side under the cover (200 + 48 + 712 = 960). */}
-      <article className="mx-auto max-w-[1008px] px-6 pb-24">
+          the text side by side under the cover (200 + 48 + 712 = 960).
+          Narrower screens hide the contents, so the block shrinks to the
+          text's 712px and every edge still lines up. */}
+      <article className="mx-auto max-w-[760px] px-6 pb-24 lg:max-w-[1008px]">
         {/* ── Title block ── */}
         <div className={`${textColumn} mt-16 sm:mt-24`}>
           <p className="font-(family-name:--font-plex-mono) text-[11px] uppercase tracking-[0.16em] text-(--muted)">
