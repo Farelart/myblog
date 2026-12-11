@@ -8,6 +8,19 @@ export type Art = "search" | "bars" | "map" | "graph" | "keywords" | "gpu" | "lo
  * box of any shape (the box supplies the background) and strokes keep a fine,
  * fixed width instead of growing with the scale.
  */
+// How far each drawing's own bounds sit from the frame's centre, measured
+// with getBBox in the browser: shifting by this puts every drawing at the
+// exact centre of its thumbnail and of its cover.
+const CENTER: Record<Art, [number, number]> = {
+  search: [0, -7],
+  bars: [0, 1.3],
+  map: [-5, 0],
+  graph: [0, 0],
+  keywords: [-3, -2],
+  gpu: [-3, 1],
+  loop: [-35.5, 0],
+};
+
 export function CardArt({ art, cover = false }: { art: Art; cover?: boolean }) {
   const stroke = cover
     ? { strokeWidth: 1.5, vectorEffect: "non-scaling-stroke" as const }
@@ -21,6 +34,7 @@ export function CardArt({ art, cover = false }: { art: Art; cover?: boolean }) {
       aria-hidden="true"
     >
       {!cover && <rect width="320" height="180" fill="var(--art-paper)" />}
+      <g transform={`translate(${CENTER[art][0]} ${CENTER[art][1]})`}>
 
       {art === "search" && (
         <g>
@@ -137,6 +151,7 @@ export function CardArt({ art, cover = false }: { art: Art; cover?: boolean }) {
           <path d="M214 90 H226 M236 84 H270 M236 92 H262 M236 100 H266" {...faint} />
         </g>
       )}
+      </g>
     </svg>
   );
 }

@@ -43,6 +43,8 @@ export default async function ArticlePage({ params }: Props) {
   const minutes = readingMinutes(article);
   const { Body, toc } = article;
   const more = articles.filter((a) => a.slug !== slug);
+  // Title, author and "Keep reading" take the block's full width.
+  const textColumn = "w-full";
 
   return (
     <>
@@ -60,9 +62,12 @@ export default async function ArticlePage({ params }: Props) {
         }
       />
 
-      <article className="pb-24">
+      {/* One 960px block, centred on the page, holds everything, and every
+          piece starts at its left edge: title, cover, then the contents and
+          the text side by side under the cover (200 + 48 + 712 = 960). */}
+      <article className="mx-auto max-w-[1008px] px-6 pb-24">
         {/* ── Title block ── */}
-        <div className="mx-auto mt-16 max-w-[760px] px-6 sm:mt-24">
+        <div className={`${textColumn} mt-16 sm:mt-24`}>
           <p className="font-(family-name:--font-plex-mono) text-[11px] uppercase tracking-[0.16em] text-(--muted)">
             {(article.topics ?? []).join(" · ")}
             {article.topics?.length ? <span className="mx-2 text-(--accent)">•</span> : null}
@@ -86,7 +91,7 @@ export default async function ArticlePage({ params }: Props) {
 
         {/* ── Cover ── */}
         {article.art && (
-          <div className="mx-auto mt-14 max-w-[1080px] px-6">
+          <div className="mt-14">
             <div className="aspect-[16/9] overflow-hidden rounded-2xl border border-(--border) bg-(--surface-2) px-[8%] py-[5%] sm:aspect-[21/9]">
               <CardArt art={article.art} cover />
             </div>
@@ -94,25 +99,23 @@ export default async function ArticlePage({ params }: Props) {
         )}
 
         {/* ── Body ── */}
-        {/* On wide screens the contents sit in a sticky column to the left of
-            the text; the text column stays centred under the title. */}
-        <div className="relative mx-auto mt-16 max-w-[760px] px-6">
-          {toc && toc.length > 0 && (
-            <aside className="absolute right-full top-0 mr-10 hidden h-full w-[200px] xl:block">
-              <ArticleToc items={toc} />
-            </aside>
-          )}
-          {Body ? (
-            <div className="article-prose">
-              <Body />
-            </div>
-          ) : (
-            <div className="article-prose" dangerouslySetInnerHTML={{ __html: article.content ?? "" }} />
-          )}
+        <div className="mt-16 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-x-12">
+          <aside className="hidden lg:block">
+            {toc && toc.length > 0 && <ArticleToc items={toc} />}
+          </aside>
+          <div className="w-full max-w-[712px]">
+            {Body ? (
+              <div className="article-prose">
+                <Body />
+              </div>
+            ) : (
+              <div className="article-prose" dangerouslySetInnerHTML={{ __html: article.content ?? "" }} />
+            )}
+          </div>
         </div>
 
         {/* ── Author ── */}
-        <div className="mx-auto mt-24 max-w-[760px] px-6">
+        <div className={`${textColumn} mt-24`}>
           <div className="flex flex-col gap-5 rounded-2xl bg-(--surface) p-6 sm:flex-row sm:items-center sm:p-8">
             <Avatar size={64} />
             <div className="min-w-0 flex-1">
@@ -143,7 +146,7 @@ export default async function ArticlePage({ params }: Props) {
 
         {/* ── Keep reading ── */}
         {more.length > 0 && (
-          <div className="mx-auto mt-20 max-w-[760px] px-6">
+          <div className={`${textColumn} mt-20`}>
             <h2 className="font-(family-name:--font-plex-mono) text-[11px] uppercase tracking-[0.16em] text-(--muted)">
               Keep reading
             </h2>

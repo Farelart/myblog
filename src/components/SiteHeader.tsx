@@ -23,13 +23,13 @@ export function AvatarBadge({ size }: { size: number }) {
 /**
  * Top bar shared by every page: name on the left, a page-specific action on
  * the right. `narrow` lines it up with the site's
- * centred 1280px column.
+ * centred 1280px column; otherwise it matches the article block (960px).
  */
 export function SiteHeader({ right, narrow = false }: { right?: ReactNode; narrow?: boolean }) {
   return (
     <header
       className={`mx-auto flex w-full items-center justify-between gap-4 px-6 pt-8 sm:pt-10 ${
-        narrow ? "max-w-[1328px]" : "max-w-[1240px]"
+        narrow ? "max-w-[1328px]" : "max-w-[1008px]"
       }`}
     >
       <Link href="/" className="text-[15px] text-foreground hover:underline hover:underline-offset-4">
