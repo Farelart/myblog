@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { DM_Sans, IBM_Plex_Mono } from "next/font/google";
-import { DitherDefs } from "@/components/DitherDefs";
 import "./globals.css";
 
 const siteUrl =
@@ -35,6 +34,12 @@ export const metadata: Metadata = {
   description: "Farel Ganlaky, AI engineer working on enterprise search and LLM inference at Tamebi AI.",
 };
 
+// Black page by default; the white one if the visitor picked it. Set before
+// first paint so the page never flashes the wrong colour.
+const themeScript = `(function(){try{
+if(localStorage.getItem('theme')==='light')document.documentElement.dataset.theme='light';
+}catch(e){}})();`;
+
 const introScript = `(function(){try{
 var force=/[?&]intro\\b/.test(location.search);
 if(!force){
@@ -61,10 +66,10 @@ export default function RootLayout({
         {/* Runs before first paint, so first-time visitors never see the page
             flash before the intro. Skipped for returning visitors, for
             reduced motion, and on article pages. `?intro` forces it. */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
       <body className="min-h-full">
-        <DitherDefs />
         {children}
         <Analytics />
       </body>

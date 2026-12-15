@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export function AvatarBadge({ size }: { size: number }) {
   return (
@@ -35,7 +36,10 @@ export function SiteHeader({ right, narrow = false }: { right?: ReactNode; narro
       <Link href="/" className="text-[15px] text-foreground hover:underline hover:underline-offset-4">
         Farel Ganlaky
       </Link>
-      {right}
+      <div className="flex items-center gap-2">
+        {right}
+        <ThemeToggle />
+      </div>
     </header>
   );
 }

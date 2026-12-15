@@ -4,7 +4,8 @@
 
 /* Colour tokens: 1-bit, after the dithered portrait. Pure black ground,
    white ink, and greys only where a hairline or a quiet label needs one.
-   Highlights in drawings are dither patterns, not colours (see DitherDefs). */
+   Highlights in drawings keep the pastel yellow, blue, red and violet of
+   the site's first, light version: the only colour on the site. */
 :root {
   color-scheme: dark;
   --background: #000000;
@@ -36,12 +37,49 @@
   --art-text: #ffffff;
   --art-rule: #4d4d4d;
   --art-stone: #2a2a2a;
-  --art-yellow: url(#dither-dense);
-  --art-yellow-soft: url(#dither-sparse);
-  --art-yellow-pill: #000000;
-  --art-blue: url(#dither-hatch);
-  --art-violet: url(#dither-sparse);
-  --art-red: url(#dither-dense);
+  --art-yellow: #fde68a;
+  --art-yellow-soft: #fef3c7;
+  --art-yellow-pill: #fdf3cf;
+  --art-blue: #93c5fd;
+  --art-violet: #c4b5fd;
+  --art-red: #fca5a5;
+  /* lines and text drawn on top of a pastel shape */
+  --art-on-colour: #1c1917;
+}
+
+/* Light version: the same 1-bit idea inverted, black ink on white, with the
+   same pastel accents in the drawings. Chosen with the sun/moon switch. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #000000;
+  --muted: #6b6b6b;
+  --border: rgba(0, 0, 0, 0.1);
+  --border-strong: rgba(0, 0, 0, 0.2);
+  --accent: #000000;
+  --accent-hover: #000000;
+  --accent-decoration: rgba(0, 0, 0, 0.4);
+  --selection: rgba(0, 0, 0, 0.14);
+
+  --card: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --surface-3: #ffffff;
+  --overlay: rgba(255, 255, 255, 0.75);
+  --shadow-pop: 0 0 0 1px rgba(0, 0, 0, 0.14);
+
+  --prose: #2b2b2b;
+  --highlight: rgba(0, 0, 0, 0.1);
+  --quote-rule: #000000;
+
+  --art-paper: #ffffff;
+  --art-card: #ffffff;
+  --art-ink: #1c1917;
+  --art-faint: #a3a3a3;
+  --art-muted: #737373;
+  --art-text: #1c1917;
+  --art-rule: #d4d4d4;
+  --art-stone: #e5e5e5;
 }
 
 /* Pixels stay square when the portrait is scaled. */

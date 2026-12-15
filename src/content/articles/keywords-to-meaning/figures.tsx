@@ -1,6 +1,6 @@
 // Figures for "From Keywords to Meaning". Hand-written SVG, one family:
-// a single ink colour, 1.5px strokes, white cards on warm paper, and one
-// accent colour doing the explaining in each drawing.
+// a single ink colour, 1.5px strokes, black cards, and one pastel accent
+// doing the explaining in each drawing.
 
 import type { ReactNode, SVGProps } from "react";
 
@@ -12,6 +12,10 @@ const yellow = "var(--art-yellow)";
 const yellowSoft = "var(--art-yellow-soft)";
 const blue = "var(--art-blue)";
 const stone = "var(--art-stone)";
+// Text that sits on a pastel shape is dark, without the black outline the
+// page gives figure text (that outline keeps white text clear of lines).
+const onColour = "var(--art-on-colour)";
+const plain = { stroke: "none" };
 
 const line = { stroke: ink, strokeWidth: 1.5, fill: "none", strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
 
@@ -25,7 +29,7 @@ function Svg({ viewBox, label, children }: { viewBox: string; label: string; chi
 
 function Label({ children, ...p }: SVGProps<SVGTextElement>) {
   return (
-    <text fontSize={10.5} letterSpacing="0.12em" fill={muted} style={{ fontFamily: "var(--font-plex-mono)" }} {...p}>
+    <text fontSize={10.5} letterSpacing="0.12em" fill={muted} {...p} style={{ fontFamily: "var(--font-plex-mono)", ...(p.fill === onColour ? plain : {}) }}>
       {children}
     </text>
   );
@@ -33,14 +37,14 @@ function Label({ children, ...p }: SVGProps<SVGTextElement>) {
 
 function Txt({ children, ...p }: SVGProps<SVGTextElement>) {
   return (
-    <text fontSize={14} fill={text} style={{ fontFamily: "var(--font-dm-sans)" }} {...p}>
+    <text fontSize={14} fill={text} {...p} style={{ fontFamily: "var(--font-dm-sans)", ...(p.fill === onColour ? plain : {}) }}>
       {children}
     </text>
   );
 }
 
-function Arrow({ x, y }: { x: number; y: number }) {
-  return <path d={`M${x - 6} ${y - 4} L${x} ${y} L${x - 6} ${y + 4}`} {...line} />;
+function Arrow({ x, y, stroke = ink }: { x: number; y: number; stroke?: string }) {
+  return <path d={`M${x - 6} ${y - 4} L${x} ${y} L${x - 6} ${y + 4}`} {...line} stroke={stroke} />;
 }
 
 function Cross({ x, y }: { x: number; y: number }) {
@@ -75,14 +79,14 @@ export function MismatchFigure() {
           <g key={c.t}>
             <path d={d} {...line} stroke={c.match ? ink : faint} strokeDasharray={c.match ? undefined : "4 6"} />
             <rect x={380} y={c.y} width={220} height={46} rx={10} {...line} fill={c.match ? yellowSoft : "var(--art-card)"} />
-            <Txt x={398} y={c.y + 28} fontSize={15}>{c.t}</Txt>
+            <Txt x={398} y={c.y + 28} fontSize={15} fill={c.match ? onColour : text}>{c.t}</Txt>
           </g>
         );
       })}
       <Cross x={321} y={108} />
       <Cross x={321} y={138} />
       <rect x={292} y={160} width={58} height={20} rx={10} fill={yellow} stroke={ink} strokeWidth={1.2} />
-      <Label x={321} y={174} textAnchor="middle" fill={text} letterSpacing="0.04em">shoes</Label>
+      <Label x={321} y={174} textAnchor="middle" fill={onColour} letterSpacing="0.04em">shoes</Label>
     </Svg>
   );
 }
@@ -121,12 +125,12 @@ export function InvertedIndexFigure() {
         const y = 54 + i * 44;
         return (
           <g key={r.term}>
-            {r.hit && <rect x={328} y={y} width={276} height={34} rx={8} fill={yellow} opacity={0.65} />}
-            <text x={340} y={y + 22} fontSize={13} fill={text} style={{ fontFamily: "var(--font-plex-mono)" }}>
+            {r.hit && <rect x={328} y={y} width={276} height={34} rx={8} fill={yellow} />}
+            <text x={340} y={y + 22} fontSize={13} fill={r.hit ? onColour : text} style={{ fontFamily: "var(--font-plex-mono)", ...(r.hit ? plain : {}) }}>
               {r.term}
             </text>
-            <path d={`M432 ${y + 17} H452`} {...line} stroke={faint} />
-            <Arrow x={452} y={y + 17} />
+            <path d={`M432 ${y + 17} H452`} {...line} stroke={r.hit ? onColour : faint} />
+            <Arrow x={452} y={y + 17} stroke={r.hit ? onColour : ink} />
             {r.ids.map((id, j) => (
               <g key={id}>
                 <rect x={466 + j * 46} y={y + 5} width={38} height={24} rx={6} {...line} fill="var(--art-card)" />
@@ -206,7 +210,7 @@ export function MeaningFigure() {
   return (
     <Svg viewBox="0 0 640 310" label="Products drawn as points: those that mean something close to the query sit near it, unrelated ones sit far away.">
       <Label x={24} y={26}>MEANING, SKETCHED IN 2D</Label>
-      <circle cx={302} cy={162} r={96} fill={yellowSoft} opacity={0.7} stroke={faint} strokeWidth={1.2} strokeDasharray="4 6" />
+      <circle cx={302} cy={162} r={96} fill={yellow} fillOpacity={0.12} stroke={yellow} strokeOpacity={0.6} strokeWidth={1.2} strokeDasharray="4 6" />
       {far.map((p) => (
         <g key={p.t}>
           <circle cx={p.x} cy={p.y} r={6} fill={stone} stroke={faint} strokeWidth={1.5} />
@@ -223,7 +227,7 @@ export function MeaningFigure() {
       <circle cx={302} cy={162} r={10} {...line} fill={yellow} strokeWidth={2} />
       {/* a small pill so the label sits above the connecting lines */}
       <rect x={260} y={180} width={84} height={18} rx={9} fill="var(--art-yellow-pill)" />
-      <Label x={302} y={193} textAnchor="middle" fill={text}>your query</Label>
+      <Label x={302} y={193} textAnchor="middle" fill={onColour}>your query</Label>
     </Svg>
   );
 }
@@ -241,8 +245,8 @@ export function HybridFigure() {
   const card = (x: number, i: number, t: string, opts: { dim?: boolean; fill?: string }) => (
     <g key={`${x}-${t}`}>
       <rect x={x} y={y(i)} width={W} height={36} rx={8} {...line} fill={opts.fill ?? "var(--art-card)"} stroke={opts.dim ? faint : ink} />
-      <Label x={x + 12} y={y(i) + 23} letterSpacing="0.02em">{i + 1}</Label>
-      <Txt x={x + 27} y={y(i) + 23} fontSize={12.5} fill={opts.dim ? faint : text}>
+      <Label x={x + 12} y={y(i) + 23} letterSpacing="0.02em" fill={opts.fill ? onColour : muted}>{i + 1}</Label>
+      <Txt x={x + 27} y={y(i) + 23} fontSize={12.5} fill={opts.fill ? onColour : opts.dim ? faint : text}>
         {t}
       </Txt>
     </g>
@@ -267,7 +271,7 @@ export function HybridFigure() {
       {link(VX, 3, HX + W, 1)}
 
       {kw.map((t, i) => card(KX, i, t, { dim: !hyb.includes(t) }))}
-      {hyb.map((t, i) => card(HX, i, t, { fill: both.has(t) ? yellow : "var(--art-card)" }))}
+      {hyb.map((t, i) => card(HX, i, t, { fill: both.has(t) ? yellow : undefined }))}
       {vec.map((t, i) => card(VX, i, t, {}))}
 
       <text x={320} y={270} textAnchor="middle" fontSize={12.5} fill={muted} style={{ fontFamily: "var(--font-plex-mono)" }}>
@@ -316,7 +320,7 @@ export function PipelineFigure() {
   const box = (x: number, y: number, w: number, t: string, fill = "var(--art-card)") => (
     <g key={t}>
       <rect x={x} y={y} width={w} height={40} rx={10} {...line} fill={fill} />
-      <Txt x={x + w / 2} y={y + 25} textAnchor="middle" fontSize={13.5}>
+      <Txt x={x + w / 2} y={y + 25} textAnchor="middle" fontSize={13.5} fill={fill === "var(--art-card)" ? text : onColour}>
         {t}
       </Txt>
     </g>

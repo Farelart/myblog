@@ -1,5 +1,5 @@
 // Drawn thumbnails for cards that have no screenshot yet. One stroke colour,
-// one weight, a warm background and a single accent colour per drawing.
+// one weight, a black background and a single pastel accent per drawing.
 
 export type Art = "search" | "bars" | "map" | "graph" | "keywords" | "gpu" | "loop";
 
@@ -27,6 +27,8 @@ export function CardArt({ art, cover = false }: { art: Art; cover?: boolean }) {
     : { strokeWidth: 1.2 };
   const line = { stroke: "var(--art-ink)", ...stroke, fill: "none" };
   const faint = { stroke: "var(--art-faint)", ...stroke, fill: "none" };
+  // Lines drawn on top of a pastel shape are dark.
+  const onColour = { stroke: "var(--art-on-colour)", ...stroke, fill: "none" };
   return (
     <svg
       viewBox={cover ? "20 20 280 140" : "0 0 320 180"}
@@ -45,7 +47,7 @@ export function CardArt({ art, cover = false }: { art: Art; cover?: boolean }) {
           {[88, 112, 136].map((y, i) => (
             <g key={y}>
               <rect x="60" y={y} width="200" height="18" rx="3" {...line} fill={i === 0 ? "var(--art-yellow)" : "var(--art-card)"} />
-              <path d={`M70 ${y + 9} H${200 - i * 30}`} {...faint} />
+              <path d={`M70 ${y + 9} H${200 - i * 30}`} {...(i === 0 ? onColour : faint)} />
             </g>
           ))}
         </g>
@@ -72,7 +74,8 @@ export function CardArt({ art, cover = false }: { art: Art; cover?: boolean }) {
           ].map(([x, y], i) => (
             <g key={i}>
               <circle cx={x} cy={y} r="9" {...line} fill={i === 2 ? "var(--art-red)" : "var(--art-card)"} />
-              <circle cx={x} cy={y} r="2.5" fill="var(--art-ink)" />
+              {/* the red pin keeps a white centre in both themes */}
+              <circle cx={x} cy={y} r="2.5" fill={i === 2 ? "#ffffff" : "var(--art-ink)"} />
             </g>
           ))}
         </g>
@@ -114,7 +117,7 @@ export function CardArt({ art, cover = false }: { art: Art; cover?: boolean }) {
             </g>
           ))}
           <rect x="214" y="72" width="64" height="36" rx="6" {...line} fill="var(--art-yellow)" />
-          <path d="M226 86 H266 M226 95 H252" {...line} />
+          <path d="M226 86 H266 M226 95 H252" {...onColour} />
         </g>
       )}
 
